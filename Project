@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory System</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+        th {
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📦 Inventory System</h2>
+
+<h3>Add Product</h3>
+<input type="text" id="name" placeholder="Product Name">
+<input type="number" id="price" placeholder="Price">
+<input type="number" id="qty" placeholder="Quantity">
+<br>
+<button onclick="addProduct()">Add Product</button>
+
+<h3>Product List</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+let products = [];
+
+function addProduct() {
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+    let qty = document.getElementById("qty").value;
+
+    if(name === "" || price === "" || qty === ""){
+        alert("Fill all fields!");
+        return;
+    }
+
+    products.push({name, price, qty});
+    displayProducts();
+
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("qty").value = "";
+}
+
+function displayProducts() {
+    let table = document.getElementById("tableBody");
+    table.innerHTML = "";
+
+    products.forEach((p, index) => {
+        table.innerHTML += `
+        <tr>
+            <td>${p.name}</td>
+            <td>${p.price}</td>
+            <td>${p.qty}</td>
+            <td>
+                <button onclick="deleteProduct(${index})">Delete</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function deleteProduct(index) {
+    products.splice(index, 1);
+    displayProducts();
+}
+</script>
+
+</body>
+</html>
